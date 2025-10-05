@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Clone</title>
+  <style>
+    /* General Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100%;
+      width: 100%;
+      background-image: linear-gradient(to bottom, #000e36, #0c1017);
+      color: white;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    }
+
+    /* Header and Navigation */
+    header {
+      width: 100%;
+    }
+
+    header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3%;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(12, 16, 23, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      min-height: 10vh;
+    }
+
+    header nav #left-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    header nav #left-nav img {
+      height: 40px;
+    }
+
+    header nav #left-nav ul {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    header nav #left-nav ul li {
+      list-style: none;
+    }
+
+    header nav #left-nav ul li a {
+      text-decoration: none;
+      color: white;
+    }
+
+    header nav #left-nav ul li a:hover {
+      color: rgb(194, 194, 194);
+    }
+
+    header nav #right-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header nav #right-nav input {
+      width: 250px;
+      height: 35px;
+      padding: 5px 10px 5px 35px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 10px center;
+      background-color: #717b965d;
+      outline: none;
+      border: 1px solid rgb(163, 163, 163);
+      border-radius: 5px;
+      color: white;
+    }
+
+    header nav #right-nav input::placeholder {
+      color: rgb(194, 194, 194);
+    }
+
+    header nav #right-nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+    }
+    
+    header nav #right-nav #hamburger {
+        display: none;
+        cursor: pointer;
+        background: none;
+        border: none;
+        z-index: 1001; /* Ensure it's above other nav elements */
+    }
+    
+    header nav #right-nav #hamburger svg {
+        width: 30px;
+        height: 30px;
+        fill: white;
+    }
+
+    header nav #right-nav #signup {
+      border: 1px solid white;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    /* Mobile Navigation Menu */
+    #mobile-nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0c1017;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    #mobile-nav-menu.active {
+        transform: translateX(0);
+    }
+
+    #mobile-nav-menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.5rem;
+    }
+    
+    #mobile-nav-menu #close-btn {
+        position: absolute;
+        top: 1.5rem;
+        right: 3%;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+    
+    #mobile-nav-menu #close-btn svg {
+        width: 35px;
+        height: 35px;
+        fill: white;
+    }
+
+    /* Hero Section */
+    #herotext {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      width: 100%;
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    #herotext h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    }
+
+    #herotext p {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      max-width: 800px;
+    }
+
+    #herotext #herotext2 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    #herotext #herotext2 .input-group {
+        display: flex;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    #herotext #herotext2 .input-group input {
+      width: 100%;
+      outline: none;
+      height: 60px;
+      border-radius: 10px 0 0 10px;
+      padding: 5px 20px;
+      font-size: 1.2rem;
+      border: none;
+      color: black;
+    }
+    
+    #herotext #herotext2 .input-group button {
+      height: 60px;
+      width: 120px;
+      border: none;
+      background-color: rgba(0, 151, 0, 0.993);
+      border-radius: 0 10px 10px 0;
+      font-size: 1.1rem;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #herotext #herotext2 .input-group button:hover {
+      background-color: green;
+    }
+
+    #herotext #herotext2 .try-copilot-btn {
+      height: 60px;
+      width: 100%;
+      max-width: 400px;
+      border: 2px solid white;
+      background-color: #001836;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #herotext #herotext2 .try-copilot-btn:hover {
+      background-color: rgba(206, 206, 206, 0.123);
+    }
+
+
+    /* Code Desktop Section */
+    #codedesktop {
+      width: 100%;
+      padding: 4%;
+    }
+
+    #codedesktop video {
+      width: 100%;
+      border: 1px solid rgba(106, 220, 255, 0.678);
+      border-radius: 20px;
+      padding: 2%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(7.5px);
+      box-shadow: -1px 2px 120px 21px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Content */
+    main {
+      background-color: #0b0f1c;
+      width: 100%;
+      border-bottom: 1px solid rgba(153, 153, 153, 0.623);
+      padding: 1%;
+    }
+
+    main #topmain {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-bottom: 1px solid rgba(94, 94, 94, 0.664);
+      padding: 2rem 0;
+    }
+
+    main #topmain nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      border-radius: 60px;
+      align-items: center;
+      border: 1px solid rgba(139, 139, 139, 0.815);
+      padding: 0.5rem;
+      gap: 10px;
+    }
+
+    main #topmain nav ul a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      padding: 5px 25px;
+      border-radius: 50px;
+      border: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    main #topmain nav ul a:hover,
+    main #topmain nav ul a.active {
+      background-image: linear-gradient(to bottom,
+          rgba(255, 255, 255, 0.11),
+          rgba(146, 146, 146, 0.101));
+      border: 1px solid white;
+    }
+
+    main #topmain p {
+      width: 90%;
+      max-width: 700px;
+      text-align: center;
+      color: rgba(145, 145, 145, 0.856);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 600;
+      margin: 50px 0;
+    }
+
+    main #topmain marquee img {
+      margin: 0 40px;
+      vertical-align: middle;
+      max-height: 30px;
+    }
+
+    main #bottommian {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      align-items: center;
+      gap: 50px;
+      padding: 3rem 0;
+    }
+
+    main #bottommian #text {
+      text-align: center;
+      padding: 2% 5%;
+    }
+
+    main #bottommian #text h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      margin-bottom: 1.5rem;
+    }
+
+    main #bottommian #text p {
+      color: rgb(167, 167, 167);
+      font-size: clamp(1.1rem, 3vw, 1.8rem);
+      font-weight: 600;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    main #bottommian #hero-desktop {
+      height: auto;
+      width: 90%;
+      border-radius: 30px;
+      padding: 2%;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0);
+      box-shadow: -1px 2px 120px 21px rgba(37, 186, 255, 0.2);
+      border: 1px solid rgba(173, 173, 173, 0.637);
+      background-size: cover;
+      background-image: url("particles-de1dd20f3008.png");
+      background-position: center;
+    }
+
+    main #bottommian #hero-desktop video {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    /* Container Section */
+    #container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #0c1017;
+      border-bottom: 1px solid rgb(156, 156, 156);
+      padding: 5%;
+      gap: 3rem;
+    }
+
+    #container #uppercontaier img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    #container #bottomcontainer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    #container #bottomcontainer h2 {
+      font-weight: 600;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      max-width: 1000px;
+    }
+
+    #container #bottomcontainer p {
+      color: rgba(160, 160, 160, 0.808);
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      max-width: 800px;
+    }
+
+    /* Footer */
+    footer {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 5%;
+      background-color: #0c1017;
+      gap: 2rem;
+    }
+
+    footer div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    footer #div1 {
+      grid-column: 1 / span 2;
+    }
+
+    footer #div1 #github {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer #div1 #github img {
+      width: 50px;
+    }
+
+    footer #div1 #github h3 {
+      font-size: 2.5rem;
+    }
+
+    footer #div1 h4 {
+      font-size: 1.2rem;
+      margin-top: 30px;
+    }
+
+    footer #div1 p {
+      color: rgba(146, 146, 146, 0.795);
+      font-size: 1.1rem;
+      margin: 4px 0 30px 0;
+    }
+
+    footer #div1 button {
+      width: 150px;
+      color: white;
+      background-color: transparent;
+      height: 50px;
+      border-radius: 10px;
+      border: 1px solid rgba(110, 110, 110, 0.705);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    footer #div1 button:hover {
+      border: 2px solid rgb(180, 180, 180);
+    }
+
+    footer div ul {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    footer div a {
+      text-decoration: none;
+      color: rgba(196, 196, 196, 0.856);
+      font-size: 1.03rem;
+    }
+    
+    footer div a:first-child {
+        font-weight: bold;
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Responsive Media Queries */
+
+    /* For Tablets and smaller desktops */
+    @media (max-width: 1024px) {
+      header nav #left-nav ul {
+        display: none; /* Hide nav links on smaller screens */
+      }
+      
+      header nav #right-nav #hamburger {
+          display: block; /* Show hamburger icon */
+      }
+      
+      header nav #right-nav #signin,
+      header nav #right-nav #signup,
+      header nav #right-nav input {
+        display: none; /* Hide these items, could be in a dropdown */
+      }
+      
+      footer {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      footer #div1 {
+        grid-column: 1 / span 3;
+      }
+    }
+    
+    /* For Mobile devices */
+    @media (max-width: 768px) {
+       #herotext #herotext2 {
+            flex-direction: column;
+            align-items: center;
+       }
+       
+       #herotext #herotext2 .input-group,
+       #herotext #herotext2 .try-copilot-btn {
+           width: 100%;
+           max-width: 450px;
+       }
+
+       main #bottommian #hero-desktop {
+         max-height: 450px; /* Constrain video container height */
+       }
+
+       main #bottommian #hero-desktop video {
+         height: 100%;
+         object-fit: cover; /* Make video fill container */
+       }
+       
+       footer {
+         grid-template-columns: repeat(2, 1fr);
+         gap: 2.5rem 1rem;
+       }
+       
+       footer #div1 {
+         grid-column: 1 / span 2;
+         text-align: center;
+         align-items: center;
+       }
+    }
+    
+    @media (max-width: 480px) {
+        main #topmain nav ul {
+            padding: 0.5rem;
+            width: 90%;
+        }
+        main #topmain nav ul a {
+            padding: 5px 15px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        footer #div1 {
+            grid-column: auto;
+        }
+
+        footer div {
+            align-items: center;
+        }
+        
+        footer div ul {
+            align-items: center;
+        }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <section id="left-nav">
+        <img src="github-logo.png" alt="GitHub Logo" />
+        <ul>
+          <li><a href="#">Product</a></li>
+          <li><a href="#">Solutions</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Open-Sources</a></li>
+          <li><a href="#">Enterprise</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </section>
+
+      <section id="right-nav">
+        <input type="search" placeholder="Search or jump to..." />
+        <a href="#" id="signin">Sign In</a>
+        <a href="#" id="signup">Sign Up</a>
+        <!-- Hamburger Icon for mobile -->
+        <button id="hamburger" aria-label="Open menu">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path>
+            </svg>
+        </button>
+      </section>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-nav-menu">
+        <button id="close-btn" aria-label="Close menu">
+            <svg viewBox="0 0 24 24">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+            </svg>
+        </button>
+        <a href="#">Product</a>
+        <a href="#">Solutions</a>
+        <a href="#">Resources</a>
+        <a href="#">Open-Sources</a>
+        <a href="#">Enterprise</a>
+        <a href="#">Pricing</a>
+        <a href="#">Sign In</a>
+        <a href="#">Sign Up</a>
+    </div>
+
+    <section id="herotext">
+      <h1>Build and ship software on a single, collaborative platform</h1>
+      <p>
+        Join the world’s most widely adopted AI-powered developer platform.
+      </p>
+
+      <section id="herotext2">
+        <div class="input-group">
+            <input type="email" placeholder="Enter your Email" />
+            <button type="submit">Submit</button>
+        </div>
+        <button type="button" class="try-copilot-btn">Try GitHub Copilot</button>
+      </section>
+    </section>
+  </header>
+  <div id="codedesktop">
+    <video src="https://github.githubassets.com/assets/code-1_desktop-7ab52aea3358.mp4" autoplay loop muted playsinline></video>
+  </div>
+  <main>
+    <section id="topmain">
+      <nav>
+        <ul>
+          <a href="#" class="active">Code</a>
+          <a href="#">Plan</a>
+          <a href="#">Collabrate</a>
+          <a href="#">Automate</a>
+          <a href="#">Secure</a>
+        </ul>
+      </nav>
+      <p>
+        Build code quickly and more securely with GitHub Copilot embedded
+        throughout your workflows.
+      </p>
+      <marquee behavior="scroll" direction="left" loop="" scrollamount="8">
+        <img src="american-airlines-a2b13c8fbe08.svg" alt="American Airlines" />
+        <img src="duolingo-ea3a0aa56fa5.svg" alt="Duolingo" />
+        <img src="ey-7434b194d68c.svg" alt="EY" />
+        <img src="figma-04e0038c0fef.svg" alt="Figma" />
+        <img src="ford-2fb5195a4c7c.svg" alt="Ford" />
+        <img src="infosys-7587455de0bd.svg" alt="Infosys" />
+        <img src="mercado-libre-762f679589f2.svg" alt="Mercado Libre" />
+        <img src="mercedes-b9190458c80e.svg" alt="Mercedes" />
+        <img src="newyorktimes-9d76d7f338f5.svg" alt="New York Times" />
+        <img src="philips-8087a5f95f5c.svg" alt="Philips" />
+        <img src="sap-ea7dcd02e37d.svg" alt="SAP" />
+        <img src="shopify-3fed3011ac81.svg" alt="Shopify" />
+        <img src="societe-generale-7a3414490494.svg" alt="Societe Generale" />
+        <img src="spotify-591ecb426c1e.svg" alt="Spotify" />
+        <img src="vodafone-6e0f322de6cd.svg" alt="Vodafone" />
+      </marquee>
+    </section>
+    <section id="bottommian">
+      <div id="text">
+        <h1>Accelerate performance</h1>
+        <p>
+          With GitHub Copilot embedded throughout the platform, you can
+          simplify your toolchain, automate tasks, and improve the developer
+          experience.
+        </p>
+      </div>
+
+      <div id="hero-desktop">
+        <video src="https://github.githubassets.com/assets/hero_desktop-4dc318ea1962.mp4" autoplay loop muted playsinline></video>
+      </div>
+    </section>
+  </main>
+  <div id="container">
+    <div id="uppercontaier">
+      <img src="download.png" alt="Developer characters" />
+    </div>
+    <div id="bottomcontainer">
+      <h2>Millions of developers and businesses call GitHub home</h2>
+      <p>
+        Whether you’re scaling your development process or just learning how
+        to code, GitHub is where you belong. Join the world’s most widely
+        adopted AI-powered developer platform to build the technologies that
+        redefine what’s possible.
+      </p>
+    </div>
+  </div>
+  <footer>
+    <div id="div1">
+      <div id="github">
+        <img src="icons8-github.gif" alt="GitHub Logo" />
+        <h3>GitHub</h3>
+      </div>
+      <h4>Subscribe to our developer newsletter</h4>
+      <p>
+        Get tips, technical guides, and best practices. Twice a month. Right
+        in your inbox.
+      </p>
+      <button>Subscribe</button>
+    </div>
+    <div id="div2">
+      <ul>
+        <li><a href="#">Product</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Enterprise</a></li>
+        <li><a href="#">Copilot</a></li>
+        <li><a href="#">Security</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Team</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Roadmap</a></li>
+        <li><a href="#">Compare GitHub</a></li>
+      </ul>
+    </div>
+    <div id="div3">
+      <ul>
+        <li><a href="#">Platform</a></li>
+        <li><a href="#">Developer API</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Education</a></li>
+        <li><a href="#">GitHub CLI</a></li>
+        <li><a href="#">GitHub Desktop</a></li>
+        <li><a href="#">GitHub Mobile</a></li>
+      </ul>
+    </div>
+    <div id="div4">
+      <ul>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Community Forum</a></li>
+        <li><a href="#">Professional Services</a></li>
+        <li><a href="#">Premium Support</a></li>
+        <li><a href="#">Skills</a></li>
+        <li><a href="#">Status</a></li>
+        <li><a href="#">Contact GitHub</a></li>
+      </ul>
+    </div>
+    <div id="div5">
+      <ul>
+        <li><a href="#">Company</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Why GitHub</a></li>
+        <li><a href="#">Customer stories</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">The ReadME Project</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Newsroom</a></li>
+        <li><a href="#">Inclusion</a></li>
+        <li><a href="#">Social Impact</a></li>
+        <li><a href="#">Shop</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const hamburgerBtn = document.getElementById('hamburger');
+    const closeBtn = document.getElementById('close-btn');
+    const mobileNav = document.getElementById('mobile-nav-menu');
+    const mobileNavLinks = mobileNav.querySelectorAll('a');
+
+    function openMobileNav() {
+        mobileNav.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+    }
+
+    function closeMobileNav() {
+        mobileNav.classList.remove('active');
+        document.body.style.overflow = ''; // Restore scrolling
+    }
+
+    hamburgerBtn.addEventListener('click', openMobileNav);
+    closeBtn.addEventListener('click', closeMobileNav);
+    
+    // Close nav when a link is clicked (for single-page navigation)
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', closeMobileNav);
+    });
+
+  </script>
+
+</body>
+
+</html>
+
